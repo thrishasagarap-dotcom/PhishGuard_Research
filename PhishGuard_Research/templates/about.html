@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<section class="card">
+  <h2>About PhishGuard Research Edition</h2>
+  <p>A research-grade URL phishing detector built on top of the PhiUSIIL dataset.
+     Uses grouped-domain evaluation, probability calibration, and selective prediction
+     to produce honest, defensible metrics.</p>
+  <h3>Not claimed</h3>
+  <ul>
+    <li>This is <b>not</b> a webpage-content analyzer. Only URL text is used.</li>
+    <li>Feature importances are <b>correlational</b>, not causal.</li>
+    <li>Reported metrics come from your own runs — see `reports/tables/`.</li>
+  </ul>
+</section>
+{% endblock %}

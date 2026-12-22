@@ -1,0 +1,60 @@
+{% extends "base.html" %}{% block body %}
+{% if results is defined %}
+<section class="card">
+  <h1>QR scan results</h1>
+  <p class="muted">Analyzed {{ results|length }} QR codes.</p>
+</section>
+{% for item in results %}
+  {% if item.error %}
+  <section class="card">
+    <h2>QR code {{ loop.index }} could not be analyzed</h2>
+    <p class="mono">{{ item.url }}</p>
+    <p class="err">{{ item.error }}</p>
+  </section>
+  {% else %}
+  <section class="card result result-{{ item.decision }}">
+    <h2>QR code {{ loop.index }}:
+      <span class="tag tag-{{ item.decision }}">{{ item.decision }}</span>
+    </h2>
+    <p class="mono">{{ item.url }}</p>
+    <div class="score">{{ '%.1f'|format(item.phishing_probability * 100) }}%</div>
+    <p class="muted">Model-estimated phishing probability; the decision may also use a brand-lookalike rule.</p>
+    {% if item.brand_impersonation %}
+    <p class="err">This domain is one character edit away from a known {{ item.brand_impersonation }} domain and was flagged as phishing.</p>
+    {% endif %}
+    <p>Confidence: <b>{{ '%.2f'|format(item.confidence) }}</b>
+       — phishing probabilities from 20% to under 50% route to manual review.
+       Lower estimates do not prove a site is safe.</p>
+  </section>
+  {% endif %}
+{% endfor %}
+{% else %}
+<section class="card result result-{{ r.decision }}">
+  <h1>Decision: <span class="tag tag-{{ r.decision }}">{{ r.decision }}</span></h1>
+  <p class="mono">{{ r.url }}</p>
+  <div class="score">{{ '%.1f'|format(r.phishing_probability * 100) }}%</div>
+  <p class="muted">Model-estimated phishing probability; the decision may also use a brand-lookalike rule.</p>
+  {% if r.brand_impersonation %}
+  <p class="err">This domain is one character edit away from a known {{ r.brand_impersonation }} domain and was flagged as phishing.</p>
+  {% endif %}
+  <p>Confidence: <b>{{ '%.2f'|format(r.confidence) }}</b>
+     — phishing probabilities from 20% to under 50% route to manual review.
+     Lower estimates do not prove a site is safe.</p>
+</section>
+
+<section class="card">
+  <h2>Top contributing features</h2>
+  <p class="muted">Tree-based feature importance — correlation-based, not causal.</p>
+  <table>
+    <tr><th>Feature</th><th>Importance</th><th>Observed value</th></tr>
+    {% for f in r.top_features %}
+    <tr><td class="mono">{{ f.feature }}</td>
+        <td>{{ '%.4f'|format(f.importance) }}</td>
+        <td>{{ f.value }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
+
+<p><a href="{{ url_for('main.index') }}">← Scan another URL</a></p>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<section class="grid">
+  <div class="stat"><div class="muted">Total scans</div><div class="num">{{ stats.total }}</div></div>
+  <div class="stat"><div class="muted">Phishing</div><div class="num">{{ stats.phishing }}</div></div>
+  <div class="stat"><div class="muted">Legitimate</div><div class="num">{{ stats.legitimate }}</div></div>
+  <div class="stat"><div class="muted">Manual review</div><div class="num">{{ stats.manual_review }}</div></div>
+</section>
+<section class="card">
+  <h2>Model information</h2>
+  <p>Model: <b>Random Forest</b> trained with grouped-domain split on PhiUSIIL.</p>
+  <p class="muted">Calibration and selective prediction are implemented in `src/calibration` and `src/selective`.</p>
+</section>
+{% endblock %}

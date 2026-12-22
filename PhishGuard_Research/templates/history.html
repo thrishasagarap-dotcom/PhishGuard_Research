@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<section class="card">
+  <h2>Scan history</h2>
+  <p><a href="{{ url_for('main.history_csv') }}">Download CSV</a></p>
+  <table>
+    <tr><th>Time</th><th>URL</th><th>Decision</th><th>P(phish)</th><th>Confidence</th></tr>
+    {% for r in records %}
+    <tr><td>{{ r.timestamp[:19] }}</td>
+        <td class="mono">{{ r.url }}</td>
+        <td><span class="tag tag-{{ r.decision }}">{{ r.decision }}</span></td>
+        <td>{{ '%.3f'|format(r.phishing_probability) }}</td>
+        <td>{{ '%.2f'|format(r.confidence) }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

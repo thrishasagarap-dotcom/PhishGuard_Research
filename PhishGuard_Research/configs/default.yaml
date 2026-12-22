@@ -1,0 +1,44 @@
+paths:
+  raw_data: data/raw/Mapping_File.csv
+  processed: data/processed/compphish.parquet
+  artifacts: artifacts
+  reports: reports
+
+columns:
+  target: label
+  url: URL
+
+label_semantics:
+  source_phishing: 1
+  source_legitimate: 0
+  phishing: 0
+  legitimate: 1
+
+splits:
+  test_size: 0.2
+  random_state: 42
+
+models:
+  random_forest:
+    n_estimators: 300
+    min_samples_leaf: 2
+    class_weight: balanced
+  extra_trees:
+    n_estimators: 300
+    min_samples_leaf: 2
+    class_weight: balanced
+  logistic_regression:
+    max_iter: 2000
+    class_weight: balanced
+  xgboost:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.1
+    eval_metric: logloss
+
+calibration:
+  method: isotonic
+  cv_folds: 5
+
+selective:
+  target_coverage: [0.7, 0.8, 0.9, 0.95, 1.0]

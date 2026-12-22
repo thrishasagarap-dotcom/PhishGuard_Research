@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}PhishGuard Research Edition{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head><body>
+<header class="top">
+  <div class="brand">🛡 PhishGuard <span>Research Edition</span></div>
+  <nav>
+    <a href="{{ url_for('main.index') }}">Scanner</a>
+    <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('main.history') }}">History</a>
+    <a href="{{ url_for('main.about') }}">About</a>
+  </nav>
+</header>
+<main class="wrap">{% block body %}{% endblock %}</main>
+<footer class="foot">
+  PhishGuard Research Edition — educational screening tool.
+  A "legitimate" result does not prove safety.
+</footer>
+</body></html>
